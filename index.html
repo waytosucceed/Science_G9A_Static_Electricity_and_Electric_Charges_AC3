@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 3</title>
+    <link rel="icon" type="image/x-icon" href= "Logo_last.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <style>
+        body {
+            /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* .header {
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            padding: 15px 0;
+            background: linear-gradient(90deg, #2c3e50 0%, #3498db 100%);
+            margin-bottom: 30px;
+        } */
+        
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px auto;
+            /* max-width: 1000px; */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .activity-title {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .subject-badge {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #4ecdc4;
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .question-number {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .answer-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+        }
+        
+        .answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+            background: linear-gradient(45deg, #44a08d, #4ecdc4);
+        }
+        
+        .hide-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff5252);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .hide-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            background: linear-gradient(45deg, #ff5252, #ff6b6b);
+        }
+        
+        .answer-content {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #4ecdc4;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .answer-title {
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .state-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 3px solid #ff6b6b;
+        }
+        
+        .state-title {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .examples {
+            background: rgba(78, 205, 196, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-style: italic;
+            color: #2c3e50;
+        }
+        
+        .instructions-section {
+            background: linear-gradient(135deg, #EEEEEE 0%, #E8E8E8 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions-title {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .instructions-list {
+            font-size: 1.2rem;
+            color: #34495e;
+            line-height: 1.8;
+        }
+        
+        .instructions-list li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+        }
+        
+        .instructions-list a {
+            color: #3498db;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .instructions-list a:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="header" style="width:100%; box-shadow:5px 5px 10px rgb(0, 0, 0); padding-bottom:10px;">
+        <img src="Logo.png" width="5%" style="float:left; margin-top:22px;" class="img-responsive">
+        <span><img src="header.png" width="30%" height="auto" class="img-responsive"></span>
+    </div>
+
+    <div class="container">
+        <div class="main-container">
+            <h1 class="activity-title">Short Answer Questions</h1>
+            <!-- <div class="text-center">
+                <span class="subject-badge">MATTER & ATOMIC STRUCTURE</span>
+            </div> -->
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q1</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                What forms of energy are released when an electron jumps from one surface to another?
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer1', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer1" class="answer-content" style="display: none;">
+                <p>
+                    When an electron jumps from one surface to another, it releases energy in the form of heat, sound, light, or motion. When this release of energy is strong, we observe it as a spark or lightning.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q2</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Observe the diagrams showing the number of protons and electrons.
+<br>Identify what each particle represents.
+<br><img width="30%" src="./1.png" alt="">
+<br><b>A:</b> ___________
+<br><b>B:</b> ___________
+<br><b>C:</b> ___________
+<br>
+<br><b>Hint:</b> <i>Anion, Atom, Cation</i>
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer2', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer2" class="answer-content" style="display: none;">
+                <p>
+                    <b>A:</b> _Cation_
+                    <br><b>B:</b> _Anion__
+                    <br><b>C:</b> _Atom_
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q3</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Observe the given diagram of an atom and write the names of the labelled parts A, B, C, D, and E.
+<br><img width="30%" src="./2.png" alt="">
+                <br><b>A:</b> _______________
+                <br><b>B:</b> _______________
+                <br><b>C:</b> _______________
+                <br><b>D:</b> _______________
+                <br><b>E:</b> _______________
+                <br>
+                <br><b>Hint:</b> <i>Proton, Electron, Nucleus, Neutron, Orbital</i>
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer3', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer3" class="answer-content" style="display: none;">
+                <p>
+                    <b>A:</b> __Orbital___
+                    <br><b>B:</b> __Electron___
+                    <br><b>C:</b> __Neutron__
+                    <br><b>D:</b> __Proton__
+                    <br><b>E:</b> __Nucleus__
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q4</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+               What is electricity, and how are positive and negative charges formed?
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer4', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer4" class="answer-content" style="display: none;">
+                <p>
+                    Electricity is the transfer or movement of electrons from one place to another.
+<br>Positive and negative charges are produced when atoms lose or gain electrons. If an atom loses electrons, it becomes positively charged, and if it gains electrons, it becomes negatively charged.
+
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q5</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                What is electrostatic force? Describe electrostatic attraction and electrostatic repulsion.
+<br>
+<br><b>Electrostatic force:</b> _____________
+<br><b>Electrostatic attraction:</b> __________
+<br><b>Electrostatic repulsion:</b> __________
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer5', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer5" class="answer-content" style="display: none;">
+                <p>
+                   <b>Electrostatic force:</b> It is the force that acts between two charged particles. There are two types of electrostatic force:
+
+<br><br><b>Electrostatic attraction:</b> It acts between opposite charges. Oppositely charged particles pull toward each other.
+
+<br><br><b>Electrostatic repulsion:</b> It acts between similar charges. Particles with the same charge push away from each other.
+
+</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+            <!-- Instructions Section -->
+            <div class="instructions-section">
+                <h3 class="instructions-title">📋 Instructions</h3>
+                <ol class="instructions-list">
+                    <li>Click on the link <a href="https://docs.google.com/document/u/0/?ec=asw-docs-globalnav-goto" target="_blank"><strong>here</strong></a>👈.</li>
+                    <li>When Google Docs opens, click on the Blank Doc option.</li>
+                    <li>Click on the blank tab at the top left-hand corner that says <strong>'Untitled doc'</strong> and name your document.</li>
+                    <li>Write your reflective narrative, highlighting the figures of speech as instructed.</li>
+                    <li>Once done, click on <strong>Share</strong> in the top right corner of the screen.</li>
+                    <li>Change the <strong>General Access</strong> mode from <strong>'Restricted'</strong> to <strong>"Anyone with the link"</strong>.</li>
+                    <li>Then copy the link and share it in the chat.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(answerId, button) {
+            const answerDiv = document.getElementById(answerId);
+            
+            if (answerDiv.style.display === 'none') {
+                answerDiv.style.display = 'block';
+                button.innerHTML = '🙈 Hide Answer';
+                button.className = 'hide-btn';
+            } else {
+                answerDiv.style.display = 'none';
+                button.innerHTML = '🔍 Show Answer';
+                button.className = 'answer-btn';
+            }
+        }
+    </script>
+</body>
+</html>
